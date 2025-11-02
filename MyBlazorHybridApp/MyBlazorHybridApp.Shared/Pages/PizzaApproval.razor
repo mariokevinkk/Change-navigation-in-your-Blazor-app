@@ -1,0 +1,37 @@
+﻿@page "/pizzaapproval"
+@using System.Globalization
+
+<h1>Pizza: @PizzaName</h1>
+
+<p>Approval rating: @approvalRating</p>
+
+<p>
+    <label>
+        Set a new approval rating:
+        <input @bind="ApprovalRating" />
+    </label>
+</p>
+
+@code {
+    // Nama pizza untuk ditampilkan di halaman
+    private string PizzaName = "Margherita";
+
+    // Gunakan literal decimal dengan akhiran M
+    private decimal approvalRating = 1.0M;
+
+    // Style dan culture untuk parsing angka desimal
+    private NumberStyles style = NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign;
+    private CultureInfo culture = CultureInfo.CreateSpecificCulture("en-US");
+
+    private string ApprovalRating
+    {
+        get => approvalRating.ToString("0.000", culture);
+        set
+        {
+            if (decimal.TryParse(value, style, culture, out var number))
+            {
+                approvalRating = Math.Round(number, 3);
+            }
+        }
+    }
+}

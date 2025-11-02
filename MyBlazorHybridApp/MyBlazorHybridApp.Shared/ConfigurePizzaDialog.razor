@@ -1,0 +1,52 @@
+@using MyBlazorHybridApp.Shared.Models
+@inject HttpClient HttpClient
+
+<div class="dialog-container">
+    <div class="dialog">
+        <div class="dialog-title">
+            <h2>@Pizza.Special.Name</h2>
+            <p>@Pizza.Special.Description</p>
+        </div>
+
+        <form class="dialog-body">
+            <div>
+                <label>Size:</label>
+                <input type="range" min="@Pizza.MinimumSize" max="@Pizza.MaximumSize" step="1" @bind="Pizza.Size" />
+                <span class="size-label">
+                    @(Pizza.Size)" (@Pizza.GetFormattedTotalPrice())
+                </span>
+            </div>
+        </form>
+
+        <div class="dialog-buttons">
+            <button type="button" class="btn btn-secondary mr-auto" @onclick="CloseDialog">Cancel</button>
+            <span class="mr-center">
+                Price: <span class="price">@Pizza.GetFormattedTotalPrice()</span>
+            </span>
+            <button type="button" class="btn btn-success ml-auto" @onclick="PlaceOrder">Order ></button>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public Pizza Pizza { get; set; } = default!;
+
+    // ? Ini penting untuk menangani event OnClose dari parent
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private void CloseDialog()
+    {
+        // Tutup dialog dengan memanggil callback ke parent
+        if (OnClose.HasDelegate)
+        {
+            OnClose.InvokeAsync();
+        }
+    }
+
+    private async Task PlaceOrder()
+    {
+        // Simulasi order
+        Console.WriteLine($"Order placed for: {Pizza.Special.Name}, Size: {Pizza.Size}");
+        await OnClose.InvokeAsync();
+    }
+}

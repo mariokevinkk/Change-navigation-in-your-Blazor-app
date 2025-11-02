@@ -1,0 +1,4 @@
+wwwroot\app.css
+wwwroot\index.html
+E:\Kuliah\Mobile\BlazzingPizza-Hybrid\MyBlazorHybridApp\MyBlazorHybridApp\wwwroot\app.css
+E:\Kuliah\Mobile\BlazzingPizza-Hybrid\MyBlazorHybridApp\MyBlazorHybridApp\wwwroot\index.html

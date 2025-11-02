@@ -1,0 +1,4 @@
+wwwroot\appsettings.Development.json
+wwwroot\appsettings.json
+E:\Kuliah\Mobile\BlazzingPizza-Hybrid\MyBlazorHybridApp\MyBlazorHybridApp.Web.Client\wwwroot\appsettings.Development.json
+E:\Kuliah\Mobile\BlazzingPizza-Hybrid\MyBlazorHybridApp\MyBlazorHybridApp.Web.Client\wwwroot\appsettings.json
